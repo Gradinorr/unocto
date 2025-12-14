@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unocto | Apple-Style SaaS Landing</title>
+  <meta name="description" content="Unocto: Enterprise QR menu, ordering, and management for multi-location restaurants. Premium, scalable, bilingual.">
+  <link rel="canonical" href="https://unocto.com">
+  <meta property="og:title" content="Unocto | Enterprise QR Menü ve Yönetim">
+  <meta property="og:description" content="Premium QR menü, sipariş ve operasyon yönetimi. Multi-location, bilingual, enterprise-ready.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://unocto.com">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    body {
+      font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    [data-device] {
+      --device-light: 1;
+      position: relative;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.08);
+      transition: box-shadow 320ms ease, transform 320ms ease;
+    }
+    [data-device]::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: inherit;
+      box-shadow: inset 0 14px 26px rgba(255, 255, 255, 0.9);
+      opacity: calc(0.65 * var(--device-light));
+      pointer-events: none;
+      transition: opacity 320ms ease;
+    }
+    [data-device]::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: inherit;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
+      opacity: calc(0.5 + (1 - var(--device-light)) * 0.6);
+      pointer-events: none;
+      transition: opacity 320ms ease;
+    }
+    /* === GLOBAL DARK MODE === */
+    html[data-theme="dark"] {
+      color-scheme: dark;
+    }
+
+    html[data-theme="dark"] body {
+      background-color: #0B0B0E;
+      color: #F5F5F7;
+    }
+
+    html[data-theme="dark"] .bg-white {
+      background-color: #121215 !important;
+    }
+    
+   html[data-theme="dark"] .text-\[\#1D1D1F\] {
+  color: #F5F5F7 !important;
+}
+
+   html[data-theme="dark"] .text-\[\#86868B\] {
+  color: rgba(255,255,255,0.55) !important;
+}
+
+    html[data-theme="dark"] .border-black\/5 {
+      border-color: rgba(255,255,255,0.08) !important;
+    }
+
+    html[data-theme="dark"] nav {
+      background-color: rgba(18,18,21,0.75) !important;
+      border-color: rgba(255,255,255,0.08) !important;
+    }
+
+    html[data-theme="dark"] footer {
+      background-color: #0B0B0E;
+    }
+
+    /* === DARK MODE FIXES FOR LIGHT SECTIONS === */
+    html[data-theme="dark"] .bg-\[\#F5F5F7\] {
+      background-color: #121215 !important;
+    }
+
+    html[data-theme="dark"] section {
+      color: #F5F5F7;
+    }
+
+    html[data-theme="dark"] h1,
+    html[data-theme="dark"] h2,
+    html[data-theme="dark"] h3,
+    html[data-theme="dark"] h4 {
+      color: #F5F5F7;
+    }
+
+    html[data-theme="dark"] p {
+      color: rgba(255,255,255,0.7);
+    }
+
+    html[data-theme="dark"] a {
+      color: #F5F5F7;
+    }
+
+    /* === DARK MODE READABILITY FIX === */
+    html[data-theme="dark"] h1,
+    html[data-theme="dark"] h2,
+    html[data-theme="dark"] h3,
+    html[data-theme="dark"] h4,
+    html[data-theme="dark"] h5,
+    html[data-theme="dark"] h6 {
+      color: #F5F5F7 !important;
+    }
+
+    html[data-theme="dark"] p,
+    html[data-theme="dark"] li,
+    html[data-theme="dark"] span {
+      color: rgba(255,255,255,0.78) !important;
+    }
+
+    html[data-theme="dark"] .bg-\[\#F5F5F7\] {
+      background-color: #121215 !important;
+    }
+
+   /* === APPLE-STYLE SAFE THEME TRANSITION === */
+body,
+nav,
+section,
+footer,
+button,
+a {
+  transition:
+    background-color 0.35s ease,
+    color 0.25s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+  </style>
+</head>
+<body class="bg-white text-[#1D1D1F] antialiased transition-colors duration-300" data-theme="light">
+  <nav class="fixed inset-x-0 top-0 z-50 backdrop-blur-xl bg-white/70 border-b border-black/5" data-navbar>
+    <div class="max-w-6xl mx-auto flex items-center justify-between px-5 sm:px-6 py-4">
+      <div class="text-lg tracking-tight font-semibold">Unocto</div>
+      <div class="flex items-center gap-7 text-sm text-[#86868B]">
+        <a href="#product" class="hover:text-[#1D1D1F] transition-colors">Ürün · Product</a>
+        <a href="#pricing" class="hover:text-[#1D1D1F] transition-colors">Fiyatlandırma · Pricing</a>
+        <a href="#scale" class="hover:text-[#1D1D1F] transition-colors">Ölçek · Scale</a>
+        <a href="#cta" class="hover:text-[#1D1D1F] transition-colors">İletişim · Contact</a>
+      
+        <button
+  id="themeToggle"
+  class="ml-4 flex items-center justify-center w-9 h-9 rounded-full border border-black/10 hover:border-black/30 transition"
+  aria-label="Toggle dark mode"
+>
+  <span id="themeIcon">🌙</span>
+</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-32 pb-28 space-y-28">
+    <section class="max-w-6xl mx-auto px-5 sm:px-6">
+      <div class="space-y-9">
+        <p class="uppercase text-[11px] tracking-[0.26em] text-[#86868B]">Enterprise QR Menü</p>
+        <h1 class="text-5xl sm:text-6xl md:text-7xl leading-[1.05] font-semibold tracking-tight">
+          Menüler. Siparişler. Yönetim.<br class="hidden md:block"> Sadeleştirildi.
+        </h1>
+        <p class="text-lg md:text-xl text-[#86868B] max-w-3xl leading-relaxed">
+          Çok lokasyonlu restoranlar için premium QR menü, sipariş ve operasyon yönetimi. <br>
+          Premium QR menus, ordering, and operations built for multi-location restaurants.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="#cta" class="inline-flex items-center justify-center px-6 py-3.5 bg-[#1D1D1F] text-white text-sm font-medium rounded-full hover:bg-black transition-colors">
+            Başlayın · Get started
+          </a>
+          <a href="#cta" class="inline-flex items-center justify-center px-6 py-3.5 border border-black/10 text-sm font-medium rounded-full hover:border-black/30 transition-colors">
+            Demo isteyin · Request demo
+          </a>
+        </div>
+      </div>
+    </section>
+
+<!-- PRIMARY CONVERSION SIGNAL -->
+<section class="max-w-6xl mx-auto px-5 sm:px-6 mt-12">
+  <div class="flex items-center justify-between gap-6 bg-[#F5F5F7] rounded-2xl px-6 py-5 border border-black/5">
+    
+    <p class="text-sm text-[#86868B] max-w-xl">
+      Unocto, satıştan önce birlikte değerlendirilir.
+      <br />
+      <span class="block">
+        A calm demo-first approach for serious, multi-location teams.
+      </span>
+    </p>
+
+    <a
+      href="#cta"
+      class="shrink-0 inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#1D1D1F] text-white text-sm font-medium hover:bg-black transition-colors"
+    >
+      Request a demo
+    </a>
+
+  </div>
+</section>
+
+<!-- DESIGNED FOR -->
+<section class="max-w-6xl mx-auto px-5 sm:px-6 mt-20">
+  <p class="text-xs uppercase tracking-[0.28em] text-[#86868B]">
+    Designed for
+  </p>
+
+  <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight max-w-2xl">
+    Multi-location restaurants that value clarity, control, and consistency.
+  </h2>
+
+  <p class="mt-4 text-base text-[#86868B] max-w-2xl leading-relaxed">
+    From growing regional brands to enterprise groups operating across countries.
+    <br />
+    Built for teams who prefer calm systems over noisy dashboards.
+  </p>
+</section>
+
+<!-- WHAT IT IS / IS NOT -->
+<section class="max-w-6xl mx-auto px-5 sm:px-6 mt-24">
+  <div class="grid md:grid-cols-2 gap-12 max-w-4xl">
+    
+    <div>
+      <p class="text-xs uppercase tracking-[0.28em] text-[#86868B]">
+        What Unocto is
+      </p>
+      <ul class="mt-4 space-y-2 text-base text-[#1D1D1F]">
+        <li>• A focused QR menu and ordering platform</li>
+        <li>• Built for multi-location restaurant operations</li>
+        <li>• Calm, brand-consistent, and centrally managed</li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="text-xs uppercase tracking-[0.28em] text-[#86868B]">
+        What Unocto is not
+      </p>
+      <ul class="mt-4 space-y-2 text-base text-[#1D1D1F]">
+        <li>• Not a POS replacement</li>
+        <li>• Not a generic marketplace or delivery app</li>
+        <li>• Not an all-in-one system that compromises clarity</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+    <section class="max-w-6xl mx-auto px-5 sm:px-6 space-y-6" data-fade>
+      <div class="space-y-3">
+        <p class="text-sm text-[#86868B]">Güven · Trust</p>
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.1]">Trusted by growing, multi-location brands.</h2>
+      </div>
+      <div class="text-base text-[#86868B] space-y-2 leading-relaxed">
+        <p>Avrupa genelinde büyüyen restoran grupları, sessiz bir QR deneyimi için Unocto'yu seçiyor.</p>
+        <p>European multi-location brands rely on Unocto to keep the dining room calm and consistent.</p>
+        <p>Yüksek hacimli lokasyonlar bile aynı hız, aynı tutarlılık, aynı kontrolü koruyor.</p>
+      </div>
+    </section>
+
+    <section id="product" class="bg-[#F5F5F7] border-y border-black/5" data-fade>
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 py-24 space-y-12">
+        <div class="max-w-3xl mx-auto text-center space-y-4">
+          <p class="text-sm text-[#86868B]">Ürüne kısa bakış · A glimpse of the product</p>
+          <h2 class="text-4xl md:text-5xl font-semibold tracking-tight leading-[1.08]">Masaya inen deneyimi, dijitalde koruyun.</h2>
+          <p class="text-base text-[#86868B] leading-relaxed">
+            Markanıza yakışan, sade, hızlı ve kontrollü bir QR menü deneyimi. <br>
+            A calm, fast, brand-consistent QR journey from scan to payment.
+          </p>
+        </div>
+        <div class="flex justify-center">
+          <div class="relative w-[300px] sm:w-[340px] aspect-[3/5] rounded-[34px] bg-white shadow-[0_24px_70px_rgba(0,0,0,0.08)] border border-black/5 overflow-hidden" data-parallax="phone" data-device>
+            <div class="absolute inset-x-24 top-3 h-1.5 bg-black/80 rounded-full"></div>
+            <div class="absolute inset-3 rounded-[26px] border border-black/5 bg-white">
+              <div class="px-4 pt-6 pb-5 space-y-5">
+                <div class="text-center space-y-1">
+                  <div class="text-[11px] uppercase tracking-[0.22em] text-[#86868B]">Unocto</div>
+                  <div class="text-xl font-semibold">Masa 12 · Table 12</div>
+                  <div class="text-sm text-[#86868B]">TR / EN hazır · ready</div>
+                </div>
+                <div class="rounded-2xl overflow-hidden border border-black/5 bg-[#F5F5F7]">
+                  <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'><rect width='640' height='360' fill='%23f7f7f8'/><rect x='64' y='46' width='512' height='36' rx='10' fill='white' stroke='%23e7e7e9' stroke-width='2'/><rect x='64' y='102' width='220' height='90' rx='14' fill='white' stroke='%23e7e7e9' stroke-width='2'/><rect x='296' y='102' width='220' height='90' rx='14' fill='white' stroke='%23e7e7e9' stroke-width='2'/><rect x='64' y='214' width='452' height='24' rx='8' fill='%23ededf0'/><rect x='64' y='250' width='392' height='24' rx='8' fill='%23ededf0'/><rect x='64' y='286' width='332' height='24' rx='8' fill='%23ededf0'/></svg>" alt="Unocto mobile menu preview" class="w-full h-auto" loading="lazy" decoding="async">
+                </div>
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="space-y-1">
+                      <p class="text-base font-medium">Soğuk Başlangıçlar</p>
+                      <p class="text-xs text-[#86868B]">Cold Starters</p>
+                    </div>
+                    <span class="text-sm text-[#86868B]">6 ürün · items</span>
+                  </div>
+                  <div class="rounded-2xl bg-[#F5F5F7] p-3.5 space-y-2.5">
+                    <div class="flex justify-between text-sm">
+                      <span>Fırınlanmış Ahtapot</span>
+                      <span>₺420</span>
+                    </div>
+                    <p class="text-xs text-[#86868B]">Roasted Octopus · 15 dk</p>
+                    <div class="flex justify-between text-sm pt-2">
+                      <span>Izgara Enginar</span>
+                      <span>₺260</span>
+                    </div>
+                    <p class="text-xs text-[#86868B]">Grilled Artichoke · 10 dk</p>
+                  </div>
+                  <button class="w-full py-3 rounded-full bg-[#1D1D1F] text-white text-sm font-medium hover:bg-black transition-colors">Siparişe devam · Continue</button>
+                </div>
+              </div>
+            </div>
+            <div class="absolute inset-x-24 bottom-3 h-1.5 bg-black/80 rounded-full"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-5 sm:px-6 space-y-10" data-fade>
+      <div class="space-y-3">
+        <p class="text-sm text-[#86868B]">Kontrol merkezi · Control center</p>
+        <h2 class="text-4xl md:text-5xl font-semibold tracking-tight leading-[1.08]">Bir bakışta yönetim.</h2>
+      </div>
+      <div class="relative w-full max-w-4xl rounded-3xl border border-black/5 shadow-[0_18px_50px_rgba(0,0,0,0.06)] overflow-hidden bg-white mx-auto">
+        <div class="flex items-center justify-between px-5 py-3 border-b border-black/5 text-sm text-[#86868B]">
+          <span>Unocto Dashboard</span>
+          <span>TR / EN · Online</span>
+        </div>
+        <div class="grid md:grid-cols-3 gap-0">
+          <div class="p-5 border-b md:border-b-0 md:border-r border-black/5 space-y-2">
+            <p class="text-xs uppercase tracking-[0.2em] text-[#86868B]">Orders</p>
+            <p class="text-2xl font-semibold">1,248</p>
+            <p class="text-sm text-[#86868B]">Son 30 gün · Last 30 days</p>
+          </div>
+          <div class="p-5 border-b md:border-b-0 md:border-r border-black/5 space-y-2">
+            <p class="text-xs uppercase tracking-[0.2em] text-[#86868B]">Locations</p>
+            <p class="text-2xl font-semibold">18</p>
+            <p class="text-sm text-[#86868B]">TR, UK, DE, AE</p>
+          </div>
+          <div class="p-5 space-y-2">
+            <p class="text-xs uppercase tracking-[0.2em] text-[#86868B]">Revenue</p>
+            <p class="text-2xl font-semibold">€2.4M</p>
+            <p class="text-sm text-[#86868B]">Vergi/para birimi farkları dengeli</p>
+            <p class="text-sm text-[#86868B]">Tax and currency-aware at source</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-5 sm:px-6 space-y-12" data-fade>
+      <div class="space-y-4">
+        <p class="text-sm text-[#86868B]">Ne kazanırsınız · What you get</p>
+        <h2 class="text-4xl md:text-5xl font-semibold tracking-tight leading-[1.08]">Kontrol. Tutarlılık. Ölçek.</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-12">
+        <div class="space-y-3">
+          <h3 class="text-2xl font-semibold">Kontrol</h3>
+          <p class="text-base text-[#86868B] leading-relaxed">
+            Fiyat, içerik, stok ve görünürlük üzerinde tam yönetim; masaya anında yansır.
+            <br>Full control over pricing, availability, and translations; updates reflect instantly.
+          </p>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-2xl font-semibold">Tutarlılık</h3>
+          <p class="text-base text-[#86868B] leading-relaxed">
+            Tüm lokasyonlarda aynı marka tonu ve görsel sadelik. <br>
+            Consistent voice and clarity across every location and language.
+          </p>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-2xl font-semibold">Ölçek</h3>
+          <p class="text-base text-[#86868B] leading-relaxed">
+            Yeni lokasyon ekleyin, menüleri kopyalayın, yetkileri yönetin; performans korunsun. <br>
+            Add locations, clone menus, manage permissions while keeping latency low.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-5 sm:px-6 space-y-8" data-fade>
+      <div class="space-y-3">
+        <p class="text-sm text-[#86868B]">Kullanım alanları · Use cases</p>
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.1]">Sizin için mi?</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-10 text-base text-[#86868B] leading-relaxed">
+        <p><span class="text-[#1D1D1F] font-medium">Restaurant chains.</span> Çok lokasyon, tek merkezden güncelleme.</p>
+        <p><span class="text-[#1D1D1F] font-medium">Hotels & resorts.</span> Farklı alanlarda çok dilli menü ve oda servisi akışları.</p>
+        <p><span class="text-[#1D1D1F] font-medium">Cafés & food courts.</span> Hızlı döngüler, yüksek hacimli siparişleri sakin tutar.</p>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-5 sm:px-6 space-y-12 border-t border-black/5 pt-16" data-fade>
+      <div class="space-y-4">
+        <p class="text-sm text-[#86868B]">Nasıl çalışır · How it works</p>
+        <h2 class="text-4xl md:text-5xl font-semibold tracking-tight leading-[1.08]">Scan → Order → Manage</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-12">
+        <div class="space-y-3">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-[#86868B]">1 · Tara</p>
+          <h3 class="text-2xl font-semibold">Scan</h3>
+          <p class="text-base text-[#86868B] leading-relaxed">
+            Misafir QR'ı tarar, menü anında açılır; dil ve para birimi otomatik algılanır.
+            <br>Guest scans, menu opens instantly; language and currency adapt on arrival.
+          </p>
+        </div>
+        <div class="space-y-3">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-[#86868B]">2 · Sipariş</p>
+          <h3 class="text-2xl font-semibold">Order</h3>
+          <p class="text-base text-[#86868B] leading-relaxed">
+            Net kategori akışı, stok ve hazırlık süresi görünür; ödeme entegrasyonuna hazır. <br>
+            Clear flows with stock and prep times; payment-ready in any market.
+          </p>
+        </div>
+        <div class="space-y-3">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-[#86868B]">3 · Yönet</p>
+          <h3 class="text-2xl font-semibold">Manage</h3>
+          <p class="text-base text-[#86868B] leading-relaxed">
+            Merkezden güncelleyin, lokasyon bazlı yetkilendirin, raporları tek yerden görün. <br>
+            Update centrally, delegate per location, and view reporting in one calm surface.
+          </p>
+        </div>
+      </div>
+    </section>
+
+<!-- DARK MODE PREVIEW -->
+<section class="relative mt-28 bg-[#0B0B0E] text-white overflow-hidden">
+  <div class="max-w-6xl mx-auto px-5 sm:px-6 py-28 space-y-10">
+
+    <p class="text-xs uppercase tracking-[0.3em] text-white/50">
+      Dark interface preview
+    </p>
+
+    <h2 class="text-4xl md:text-5xl font-semibold tracking-tight leading-[1.08] max-w-3xl">
+      Designed to stay calm — even in the dark.
+    </h2>
+
+    <p class="text-lg text-white/60 max-w-2xl leading-relaxed">
+      Unocto’s interface is designed with visual restraint.
+      Dark mode preserves focus, hierarchy, and brand consistency —
+      without visual noise.
+    </p>
+
+    <div class="mt-12 grid sm:grid-cols-2 gap-6">
+      <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+        <p class="text-sm text-white/80">
+          Operations remain readable and structured,
+          even in low-light environments.
+        </p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+        <p class="text-sm text-white/80">
+          Ideal for evening service, control rooms,
+          and long operational sessions.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+    <section id="pricing" class="bg-[#F5F5F7] border-y border-black/5" data-fade>
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 py-24 space-y-12">
+        <div class="space-y-4">
+          <p class="text-sm text-[#86868B]">Fiyatlandırma · Pricing</p>
+          <h2 class="text-4xl md:text-5xl font-semibold tracking-tight leading-[1.08]">Good · Better · Best.</h2>
+          <p class="text-base text-[#86868B] max-w-3xl leading-relaxed">
+            Kart yok, ikon yok. Basit dillerde net değer. Enterprise sözleşmelere, çok lokasyonlu kurulumlara hazır.
+            <br>Simple, enterprise-friendly tiers designed for multi-location rollouts.
+          </p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-10 text-base text-[#1D1D1F] leading-relaxed">
+          <div class="space-y-3">
+            <p class="text-xs uppercase tracking-[0.24em] text-[#86868B]">Good</p>
+            <h3 class="text-2xl font-semibold">Launch</h3>
+            <p class="text-[#86868B]">
+              İlk lokasyonlar için. QR menü, sipariş akışı, çok dilli içerik, temel raporlama. <br>
+              For early rollouts: QR menus, ordering, bilingual content, essential reporting.
+            </p>
+          </div>
+          <div class="space-y-3">
+            <p class="text-xs uppercase tracking-[0.24em] text-[#86868B]">Better</p>
+            <h3 class="text-2xl font-semibold">Grow</h3>
+            <p class="text-[#86868B]">
+              Çok lokasyonlu operasyon, rol bazlı yetki, stok ve hazırlık süreleri, POS/ödeme entegrasyonlarına hazır.
+              <br>Multi-location ops, roles, stock and prep controls, POS/payment ready.
+            </p>
+          </div>
+          <div class="space-y-3">
+            <p class="text-xs uppercase tracking-[0.24em] text-[#86868B]">Best</p>
+            <h3 class="text-2xl font-semibold">Enterprise</h3>
+            <p class="text-[#86868B]">
+              SLA, özel entegrasyon, çoklu vergi/para birimi, SOC2-ISO uyumu, bölgesel veri yerelliği. <br>
+              SLAs, custom integrations, multi-tax/currency, SOC2/ISO alignment, data residency.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="mailto:sales@unocto.com" class="inline-flex items-center justify-center px-6 py-3.5 bg-[#1D1D1F] text-white text-sm font-medium rounded-full hover:bg-black transition-colors">
+            Satışla konuşun · Talk to sales
+          </a>
+          <a href="#cta" class="inline-flex items-center justify-center px-6 py-3.5 border border-black/10 text-sm font-medium rounded-full hover:border-black/30 transition-colors">
+            Demo planlayın · Book a demo
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-5 sm:px-6 space-y-12" data-fade>
+      <div class="space-y-4">
+        <p class="text-sm text-[#86868B]">Dil ve lokalizasyon · Language & localization</p>
+        <h2 class="text-4xl md:text-5xl font-semibold tracking-tight leading-[1.08]">Multi-language by design.</h2>
+        <p class="text-base text-[#86868B] max-w-3xl leading-relaxed">
+          TR / EN hazır. Arapça, Almanca, Fransızca dahil geniş dil seti; para birimi ve vergi farklarına duyarlı fiyatlama.
+          <br>Built to switch languages, currencies, and taxes without losing clarity.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-12 text-base text-[#86868B] leading-relaxed">
+        <p>Çeviri yönetimi, onay akışları ve otomatik fallback'ler ile hatasız menüler.</p>
+        <p>Tax-aware price lists keep compliance simple across regions.</p>
+      </div>
+    </section>
+
+    <section id="scale" class="max-w-6xl mx-auto px-5 sm:px-6 space-y-12" data-parallax="scale" data-fade>
+      <div class="space-y-4">
+        <p class="text-sm text-[#86868B]">Ölçek için üretildi · Built for scale</p>
+        <h2 class="text-4xl md:text-5xl font-semibold tracking-tight leading-[1.08]">Birden fazla lokasyon, tek sakin kontrol yüzeyi.</h2>
+      </div>
+      <div class="rounded-3xl overflow-hidden border border-black/5 bg-white">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 420'><rect width='1200' height='420' fill='%23f7f7f8'/><rect x='64' y='48' width='1072' height='324' rx='18' fill='white' stroke='%23e7e7e9' stroke-width='2'/><rect x='96' y='84' width='180' height='26' rx='10' fill='%23ededf0'/><rect x='96' y='126' width='140' height='20' rx='8' fill='%23f1f2f4'/><rect x='96' y='154' width='160' height='20' rx='8' fill='%23f1f2f4'/><rect x='96' y='182' width='120' height='20' rx='8' fill='%23f1f2f4'/><rect x='96' y='210' width='150' height='20' rx='8' fill='%23f1f2f4'/><rect x='310' y='92' width='780' height='48' rx='12' fill='%23f1f2f4'/><rect x='310' y='156' width='780' height='32' rx='10' fill='%23ededf0'/><rect x='310' y='200' width='780' height='32' rx='10' fill='%23ededf0'/><rect x='310' y='244' width='780' height='32' rx='10' fill='%23ededf0'/><rect x='310' y='288' width='780' height='32' rx='10' fill='%23ededf0'/></svg>" alt="Unocto scale dashboard preview" class="w-full h-auto" loading="lazy" decoding="async">
+      </div>
+      <div class="grid md:grid-cols-2 gap-12 text-base text-[#86868B] leading-relaxed">
+        <div class="space-y-4">
+          <p>Çoklu dil, para birimi ve vergi yapılarına hazır; marka rehberinizi koruyan tema ayarları.</p>
+          <p>Multi-language, multi-currency, tax-aware; theme controls that keep your brand restrained.</p>
+        </div>
+        <div class="space-y-4">
+          <p>Rol tabanlı erişim, API entegrasyonları, kurumsal güvenlik ve uptime taahhütleri.</p>
+          <p>Role-based access, APIs for ERP/POS, enterprise-grade security and uptime guarantees.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-[#F5F5F7] border-y border-black/5" data-fade>
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 py-24 space-y-12">
+        <div class="space-y-4">
+          <p class="text-sm text-[#86868B]">Güvenlik · Security</p>
+          <h2 class="text-4xl md:text-5xl font-semibold tracking-tight leading-[1.08]">Sessizce güvenli.</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-12 text-base text-[#86868B] leading-relaxed">
+          <div class="space-y-4">
+            <p>Data security: Şifreli saklama, erişim günlükleri ve sakin denetim yüzeyleri.</p>
+            <p>Role-based access: Merkezden kural tanımları, lokasyona göre yetkiler.</p>
+          </div>
+          <div class="space-y-4">
+            <p>Uptime / SLA: Kurumsal SLA anlaşmaları, takip edilen metriklerle.</p>
+            <p>GDPR-ready: Veri minimizasyonu, silme ve ihracat akışları hazır.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta" class="max-w-6xl mx-auto px-5 sm:px-6" data-fade>
+      <div class="bg-[#1D1D1F] text-white rounded-[32px] px-8 sm:px-12 md:px-16 py-16 md:py-20 space-y-8">
+        <div class="space-y-4">
+          <p class="text-sm uppercase tracking-[0.2em] text-white/60">Hazır olduğunuzda · Ready when you are</p>
+          <h2 class="text-4xl md:text-5xl font-semibold tracking-tight leading-[1.08]">Unocto, masanın yeni sessiz gücü.</h2>
+          <p class="text-lg text-white/70 max-w-3xl leading-relaxed">
+            Sade, güvenilir ve ölçeklenebilir bir QR menü ve sipariş altyapısı. <br>
+            A calm, reliable infrastructure for QR menus, ordering, and operational control.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="mailto:hello@unocto.com" class="inline-flex items-center justify-center px-6 py-3.5 bg-white text-[#1D1D1F] text-sm font-medium rounded-full hover:bg-[#F5F5F7] transition-colors">
+            hello@unocto.com
+          </a>
+          <a href="tel:+902123456789" class="inline-flex items-center justify-center px-6 py-3.5 border border-white/30 text-sm font-medium rounded-full hover:border-white/60 transition-colors">
+            +90 212 345 67 89
+          </a>
+        </div>
+      </div>
+    </section>
+
+  <!-- FOOTER / BRAND CLOSING -->
+<footer class="mt-24 border-t border-black/5">
+  <div class="max-w-6xl mx-auto px-5 sm:px-6 py-16 space-y-10">
+
+    <div class="max-w-2xl">
+      <p class="text-sm uppercase tracking-[0.28em] text-[#86868B]">
+        Unocto
+      </p>
+      <p class="mt-4 text-lg leading-relaxed text-[#1D1D1F]">
+        A calm infrastructure for QR menus, ordering, and operations —
+built for restaurants that scale without noise.
+      </p>
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-8 text-sm text-[#86868B]">
+      <div>
+        <p class="text-[#1D1D1F] font-medium">Product</p>
+        <ul class="mt-2 space-y-1">
+          <li>QR Menu</li>
+          <li>Ordering</li>
+          <li>Multi-location control</li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-[#1D1D1F] font-medium">Company</p>
+        <ul class="mt-2 space-y-1">
+          <li>About</li>
+          <li>Contact</li>
+          <li>Privacy</li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-[#1D1D1F] font-medium">Built for</p>
+        <ul class="mt-2 space-y-1">
+          <li>Multi-location restaurants</li>
+          <li>Enterprise groups</li>
+          <li>Growing brands</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-8 border-t border-black/5 flex flex-col sm:flex-row justify-between gap-4 text-sm text-[#86868B]">
+      <p>
+        © 2025 Unocto. Built calmly. Designed to scale.
+      </p>
+      <p>
+        Global-first · Multi-language · Enterprise-ready
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+</main>
+</body>
+<script>
+  (() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const nav = document.querySelector('[data-navbar]');
+    const navInner = nav ? nav.querySelector(':scope > div') : null;
+    const navThreshold = 32;
+
+    const applyNavState = (scrolled, instant = false) => {
+      if (!nav) return;
+      nav.style.backgroundColor = scrolled ? 'rgba(255,255,255,0.86)' : 'rgba(255,255,255,0.7)';
+      nav.style.backdropFilter = scrolled ? 'blur(22px)' : 'blur(16px)';
+      if (navInner) {
+        navInner.style.paddingTop = scrolled ? '0.9rem' : '1rem';
+        navInner.style.paddingBottom = scrolled ? '0.9rem' : '1rem';
+      }
+      if (instant) {
+        nav.style.transition = 'none';
+        if (navInner) navInner.style.transition = 'none';
+      } else {
+        nav.style.transition = 'background-color 320ms ease, backdrop-filter 320ms ease';
+        if (navInner) navInner.style.transition = 'padding 320ms ease';
+      }
+    };
+
+    const parallaxItems = [
+      { el: document.querySelector('[data-parallax="phone"]'), speed: 0.10 },
+      { el: document.querySelector('[data-parallax="scale"]'), speed: 0.08 },
+    ].filter(i => i.el);
+
+    const device = document.querySelector('[data-device]');
+    let deviceHoverOffset = 0;
+
+    const fadeItems = Array.from(document.querySelectorAll('[data-fade]')).map(el => ({
+      el,
+      shown: false,
+    }));
+
+    if (reduceMotion) {
+      applyNavState(true, true);
+      fadeItems.forEach(({ el }) => {
+        el.style.opacity = 1;
+        el.style.transform = 'translateY(0)';
+      });
+      return;
+    }
+
+    applyNavState(false, true);
+
+    fadeItems.forEach(({ el }) => {
+      el.style.opacity = 0;
+      el.style.transform = 'translateY(24px)';
+      el.style.willChange = 'opacity, transform';
+    });
+
+    let ticking = false;
+
+    const update = () => {
+      const viewH = window.innerHeight;
+      const scrolled = window.scrollY > navThreshold;
+      applyNavState(scrolled);
+
+      parallaxItems.forEach(({ el, speed }) => {
+        const rect = el.getBoundingClientRect();
+        const baseOffset = Math.max(-24, Math.min(24, (rect.top + rect.height / 2 - viewH / 2) * speed));
+        const offset = baseOffset + (el === device ? deviceHoverOffset : 0);
+        el.style.transform = `translateY(${offset}px)`;
+        el.style.willChange = 'transform';
+        if (el === device) {
+          const centerOffset = (rect.top + rect.height / 2 - viewH / 2) / viewH;
+          const light = Math.min(1.08, Math.max(0.82, 1 - centerOffset * 0.2));
+          el.style.setProperty('--device-light', light.toFixed(3));
+        }
+      });
+
+      fadeItems.forEach(item => {
+        if (item.shown) return;
+        const rect = item.el.getBoundingClientRect();
+        if (rect.top < viewH * 0.9) {
+          item.shown = true;
+          item.el.style.transition = 'opacity 900ms cubic-bezier(0.22, 1, 0.36, 1), transform 900ms cubic-bezier(0.22, 1, 0.36, 1)';
+          item.el.style.opacity = 1;
+          item.el.style.transform = 'translateY(0)';
+        }
+      });
+
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(update);
+        ticking = true;
+      }
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    if (device && !reduceMotion) {
+      device.addEventListener('mouseenter', () => {
+        deviceHoverOffset = -4;
+        update();
+      });
+      device.addEventListener('mouseleave', () => {
+        deviceHoverOffset = 0;
+        update();
+      });
+    }
+  })();
+</script>
+<script>
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  const root = document.documentElement;
+
+  const storedTheme = localStorage.getItem('theme');
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initialTheme = storedTheme || (systemDark ? 'dark' : 'light');
+
+  root.setAttribute('data-theme', initialTheme);
+  themeIcon.textContent = initialTheme === 'dark' ? '☀️' : '🌙';
+
+  themeToggle.addEventListener('click', () => {
+    const current = root.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    themeIcon.textContent = next === 'dark' ? '☀️' : '🌙';
+  });
+  
+</script>
+</body>
+</html>
